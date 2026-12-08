@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 74px;
+      }
+
+      body {
+        background-color: #fbe273;
+        color: #212529;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+
+      /* Kartu 3 kolom */
+      .portfolio-card {
+        background-color: #141414;
+        color: #fbe273;
+        border: 1px solid #333333;
+        border-radius: 6px;
+        overflow: hidden;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        cursor: pointer;
+      }
+
+      .portfolio-card .text-muted {
+        color: #e6cf65 !important;
+      }
+
+      .portfolio-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.703);
+      }
+
+      .portfolio-card.selected {
+        border-color: #1613c1;
+        box-shadow: 0 0 0 3px rgba(57, 51, 52, 0.2);
+      }
+
+      .portfolio-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .about-section {
+        background-color: #000000;
+        color: #fbe273;
+        padding: 48px 16px 24px;
+        text-align: center;
+      }
+
+      .about-section h1,
+      .about-section p {
+        color: #fbe273;
+      }
+
+      .profile-img {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid #3f3f3f;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      footer {
+        background-color: #fbe273;
+        color: #000000;
+        padding: 8px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm navbar-dark bg-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-semibold">My Portfolio | Melinda</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+          <ul class="navbar-nav gap-sm-3">
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Project</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About Me</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 3-Column Showcase Section -->
+    <main class="container" id="projects" style="padding-top: 56px; padding-bottom: 80px">
+      <div class="text-center mb-4">
+        <h1 class="fw-bold mb-1">My Projects</h1>
+      </div>
+
+      <!-- Area info interaktif dari JavaScript -->
+      <div id="selectedNote" class="alert mb-4 text-center small" style="background-color: #212529; color: #ffffff; border: 1px solid #343a40" role="status">Note: Click a card to highlight and see a quick note.</div>
+
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-4">
+          <div class="card portfolio-card h-100" data-note="Project 1: Discount Calculator built with Python.">
+            <img src="assets/project1.png" alt="Project 1 preview" />
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Discount Calculator</h5>
+              <p class="card-text text-muted small">Python application that calculates final price after discounts with input validation.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-md-4">
+          <div class="card portfolio-card h-100" data-note="Project 2: Responsive Portfolio Website using HTML, CSS, Bootstrap & JS.">
+            <img src="assets/project2.png" alt="Project 2 preview" />
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Portfolio Website</h5>
+              <p class="card-text text-muted small">Personal portfolio layout built with HTML, CSS, Bootstrap grid, and JavaScript.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-4">
+          <div class="card portfolio-card h-100" data-note="Project 3: Project Documentation/Program Work.">
+            <img src="assets/project3.png" alt="Project 3 preview" />
+            <div class="card-body">
+              <h5 class="card-title fw-semibold">Network Engineer</h5>
+              <p class="card-text text-muted small">Practical server rack maintenance and network hardware troubleshooting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <h1 class="fw-bold mb-4">About Me</h1>
+        <div class="mb-4">
+          <img src="assets/profile.jpg" alt="Melinda M. Padjodjang" class="profile-img" />
+        </div>
+        <p class="mx-auto mt-3 mb-0" style="max-width: 720px; text-align: justify">
+          I'm Melinda, a 23-year-old Computer Science graduate based in Kupang, East Nusa Tenggara, who earned my Bachelor's degree in Computer Science in 2025 from Nusa Cendana University with a specialization in Computer Networks. During
+          my studies, I built a strong foundation in networking concepts and practical problem-solving while nurturing a deep interest in coding and programming—including prior experience learning C#, which has encouraged me to keep
+          exploring how software and technology work together to solve everyday challenges.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+      <div class="container small">© <span id="currentYear"></span> Melinda M. Padjodjang. All rights reserved</div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+      // Update tahun otomatis di footer
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      // Sorot kartu saat diklik dan tampilkan catatan singkat
+      const cards = document.querySelectorAll(".portfolio-card");
+      const noteBox = document.getElementById("selectedNote");
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          cards.forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          noteBox.textContent = card.getAttribute("data-note");
+        });
+      });
+    </script>
+  </body>
+</html>
